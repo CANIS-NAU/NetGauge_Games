@@ -29,6 +29,7 @@ class Settings extends StatefulWidget {
 class _SettingsState extends State<Settings> {
   bool _dailyReminderEnabled = DailyReminderService.isEnabled;
   bool _keepScreenAwake = ScreenAwake.isEnabled;
+  bool _consentResearch = ConsentResearch.isEnabled;
 
   Future<void> _toggleDailyReminder(bool value) async {
     setState(() => _dailyReminderEnabled = value);
@@ -41,6 +42,18 @@ class _SettingsState extends State<Settings> {
       );
     }
   }
+
+  Future<void> _toggleResearchConsent(bool value) async {
+    setState(() => _consentResearch = value);
+    final enabled = await ConsentResearch.setEnabled(value);
+    if (!mounted) return;
+    if (value && !enabled) {
+      ScaffoldMessenger.of(context).showSnackBar(
+        const SnackBar(content: Text('You have not consented to offering your data to research.')),
+      );
+    }
+  }
+
 
   // Guests have no account to sign back in to, so leaving guest mode means losing access to their data.
   Future<void> _confirmAndLogout() async {
@@ -222,6 +235,13 @@ class _SettingsState extends State<Settings> {
                 setState(() => _keepScreenAwake = value);
                 ScreenAwake.setEnabled(value);
               },
+            ),
+            SwitchListTile(
+              activeThumbColor: Colors.purple,
+              title: const Text('Consent to research'),
+              subtitle: const Text('Toggling this on permits our team to use your activity data in an ongoing research project. You can un-toggle to withdraw from the study at any time.'),
+              value: _consentResearch,
+              onChanged: _toggleResearchConsent,
             ),
             ListTile(
               title: const Text('Clear saved games'),

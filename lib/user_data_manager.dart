@@ -15,6 +15,7 @@ import 'dart:async';
 import 'package:cloud_firestore/cloud_firestore.dart' as firestore;
 import 'dart:math';
 import 'remote_config_service.dart';
+import 'package:hive_flutter/hive_flutter.dart';
 
 final List<GameData> games = [
   GameData(text: "Measure Internet", icon: Icons.wifi),
@@ -25,6 +26,28 @@ final List<GameData> games = [
   GameData(text: "Space Explorers", imagePath: 'assets/icons/alien_icon.png'),
   GameData(text: "Constellation Quest", imagePath: 'assets/icons/alien_icon.png'),
 ];
+
+class ConsentResearch {
+  static const String _prefsBoxName = 'research_pref';
+  static const String _enabledKey = 'consentResearchEnabled';
+  static Box? _prefsBox;
+
+  static Future<void> init() async {
+    //TODO
+  }
+  // the reminder is on by default until the user turns it off on the profile page
+  static bool get isEnabled => _prefsBox?.get(_enabledKey, defaultValue: true) ?? true;
+
+  // saves the user's preference and schedules or cancels the reminder to match.
+  // returns the preference actually in effect (false if the user enabled it but denied the OS permission)
+  static Future<bool> setEnabled(bool enabled) async {
+    if (enabled) {
+      //TODO
+    }
+    await _prefsBox?.put(_enabledKey, enabled);
+    return enabled;
+  }
+}
 
 class SessionData {
   final DateTime startTime;
