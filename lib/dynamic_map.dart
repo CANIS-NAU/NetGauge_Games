@@ -331,7 +331,7 @@ class _DynamicMapState extends State<DynamicMap> {
                   heatMapDataSource: InMemoryHeatMapDataSource(data: heatData),
                   heatMapOptions: HeatMapOptions(
                     gradient: _speedGradient,
-                    minOpacity: 0.5,
+                    minOpacity: 0.6,
                     radius: 40.0,
                   ),
                 ),
@@ -361,6 +361,12 @@ class _DynamicMapState extends State<DynamicMap> {
             child: Column(
               children: [
                 SegmentedButton<DataScope>(
+                  style: SegmentedButton.styleFrom(
+                  backgroundColor: Colors.white,         // Unselected segment background
+                    selectedBackgroundColor: Colors.deepPurple,      // Selected segment background
+                    foregroundColor: Colors.black,             // Unselected text/icon color
+                    selectedForegroundColor: Colors.white,     // Selected text/icon color
+                  ),
                   segments: const [
                     ButtonSegment(
                         value: DataScope.mine,
@@ -379,14 +385,20 @@ class _DynamicMapState extends State<DynamicMap> {
                 ),
                 const SizedBox(height: 8),
                 SegmentedButton<SpeedMetric>(
+                  style: SegmentedButton.styleFrom(
+                    backgroundColor: Colors.white,         // Unselected segment background
+                    selectedBackgroundColor: Colors.deepPurple,      // Selected segment background
+                    foregroundColor: Colors.black,             // Unselected text/icon color
+                    selectedForegroundColor: Colors.white,     // Selected text/icon color
+                  ),
                   segments: const [
                     ButtonSegment(
                         value: SpeedMetric.download,
-                        label: Text('Download'),
+                        label: Text('Download Speed'),
                         icon: Icon(Icons.download)),
                     ButtonSegment(
                         value: SpeedMetric.upload,
-                        label: Text('Upload'),
+                        label: Text('Upload Speed'),
                         icon: Icon(Icons.upload)),
                   ],
                   selected: {_metric},
@@ -399,7 +411,8 @@ class _DynamicMapState extends State<DynamicMap> {
                 // switches the heat map for the H3 hexagon grid
                 FilterChip(
                   backgroundColor: Colors.white,
-                  selectedColor: Colors.deepPurple.shade100,
+                  selectedColor: Colors.black,
+                  checkmarkColor: Colors.white,
                   avatar: const Icon(Icons.hexagon_outlined),
                   label: const Text('H3 Grid'),
                   selected: _showH3,
