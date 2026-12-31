@@ -411,7 +411,7 @@ class _DynamicMapState extends State<DynamicMap> {
                 // switches the heat map for the H3 hexagon grid
                 FilterChip(
                   backgroundColor: Colors.white,
-                  selectedColor: Colors.deepPurple,
+                  selectedColor: Colors.black,
                   checkmarkColor: Colors.white,
                   avatar: const Icon(Icons.hexagon_outlined),
                   label: const Text('H3 Grid'),
