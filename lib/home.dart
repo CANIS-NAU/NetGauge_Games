@@ -420,13 +420,14 @@ class _HomePageState extends State<HomePage> with WidgetsBindingObserver {
                               personMarker: const MarkerIcon(
                                 icon: Icon(
                                   Icons.location_pin,
-                                  color: Color(0xFF21918c),
+                                  color: Colors.deepPurple,
                                   size: 48,
                                 ),
                               ),
                               directionArrowMarker: const MarkerIcon(
                                 icon: Icon(
-                                  Icons.double_arrow,
+                                  Icons.location_pin,
+                                  color: Colors.red,
                                   size: 48,
                                 ),
                               ),
